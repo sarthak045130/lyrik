@@ -1,7 +1,7 @@
 {
   "name": "lyrik",
   "productName": "Lyrik",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Full-screen, word-by-word lyrics with beat-synced edge lights — Windows and Mac",
   "main": "main.js",
   "author": "Kumar Sarthak",

@@ -17,7 +17,7 @@ Show/hide: Ctrl/Cmd+Alt+L or Esc.
 - On a Mac:      npm run dist:mac   → dist/Lyrik-*.dmg
 - On Windows:    npm run dist:win   → dist/Lyrik Setup *.exe  (+ a portable .exe)
 - GitHub Actions builds both installers. Run **Actions → Build Lyrik** for temporary test downloads,
-  or push a version tag such as `v1.0.0` to build and publish installers in **Releases**.
+  or push a version tag such as `v1.0.1` to build and publish installers in **Releases**.
 Mac note: the build isn't code-signed. First launch: right-click the app → Open (or run `xattr -cr /Applications/Lyrik.app`).
 
 ## What plays the music
