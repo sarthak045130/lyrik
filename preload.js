@@ -12,5 +12,7 @@ contextBridge.exposeInMainWorld('api', {
   pickColor: (key, value) => ipcRenderer.send('color-result', key, value),
   lights: (patch) => ipcRenderer.send('lights', patch),
   openLights: () => ipcRenderer.send('open-lights'),
+  openSettings: () => ipcRenderer.send('open-settings'),
+  profile: (action, scope) => ipcRenderer.send('profile', action, scope),
   lightsStatus: (text) => ipcRenderer.send('lights-status', text),
 });

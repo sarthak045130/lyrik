@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lyrik — Settings</title>
+<style>
+  :root{--bg:#101014;--panel:#17171d;--line:#262631;--text:#ececf1;--dim:#9a9aab;--acc:#ff944d;--acc2:#ffd2a6;color-scheme:dark}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--bg);color:var(--text);font:13px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI Variable","Segoe UI",sans-serif;display:flex;overflow:hidden;user-select:none}
+  nav{width:176px;background:#0c0c10;border-right:1px solid var(--line);padding:18px 10px;display:flex;flex-direction:column;gap:3px;flex:none}
+  nav h1{font-size:15px;letter-spacing:.02em;padding:2px 10px 14px;display:flex;align-items:center;gap:8px}
+  nav h1 i{width:10px;height:10px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px var(--acc)}
+  nav button{all:unset;cursor:pointer;padding:9px 12px;border-radius:9px;color:var(--dim);display:flex;gap:10px;align-items:center}
+  nav button:hover{background:#17171e;color:var(--text)}
+  nav button.on{background:#201a17;color:var(--acc2);box-shadow:inset 2px 0 0 var(--acc)}
+  nav .sp{flex:1}
+  nav small{color:#6c6c7b;padding:8px 12px;font-size:11px}
+  main{flex:1;min-width:0;display:flex}
+  .col{flex:1;min-width:0;overflow:auto;padding:22px 24px 40px}
+  .col::-webkit-scrollbar{width:8px}.col::-webkit-scrollbar-thumb{background:#2a2a36;border-radius:8px}
+  .side{width:372px;flex:none;border-left:1px solid var(--line);background:#0d0d11;padding:18px;display:flex;flex-direction:column;gap:14px}
+  .pv{aspect-ratio:16/9;width:100%;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#000;position:relative}
+  .pv iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+  h2{font-size:18px;font-weight:650;margin-bottom:4px}
+  .sub{color:var(--dim);margin-bottom:18px}
+  h3{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--dim);margin:22px 0 10px;font-weight:600}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:9px}
+  .tile{all:unset;cursor:pointer;border:1px solid var(--line);background:var(--panel);border-radius:11px;padding:10px;display:flex;flex-direction:column;gap:7px;transition:.15s}
+  .tile:hover{border-color:#3a3a4a;transform:translateY(-1px)}
+  .tile.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),0 0 18px #ff944d33}
+  .tile .sw{height:44px;border-radius:7px;border:1px solid #ffffff12}
+  .tile b{font-weight:600;font-size:12px}.tile span{font-size:11px;color:var(--dim)}
+  .seg{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap}
+  .seg button{all:unset;cursor:pointer;padding:6px 13px;border-radius:7px;color:var(--dim)}
+  .seg button.on{background:#2a211c;color:var(--acc2)}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid #1c1c25}
+  .row:last-child{border-bottom:0}
+  .row .t{display:flex;flex-direction:column}.row .t small{color:var(--dim);font-size:11.5px}
+  .sw2{width:42px;height:24px;border-radius:14px;background:#2c2c38;position:relative;cursor:pointer;flex:none;transition:.2s}
+  .sw2::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#bbb;transition:.2s}
+  .sw2.on{background:var(--acc)}.sw2.on::after{left:21px;background:#fff}
+  select,input[type=color]{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 9px;font:inherit;outline:0}
+  input[type=color]{padding:0;width:38px;height:28px;cursor:pointer}
+  input[type=range]{accent-color:var(--acc);width:180px}
+  .swatches{display:flex;gap:8px;flex-wrap:wrap}
+  .sg{width:30px;height:30px;border-radius:50%;cursor:pointer;border:2px solid transparent;outline:1px solid #ffffff22}
+  .sg.on{border-color:#fff}
+  .btn{all:unset;cursor:pointer;padding:8px 14px;border-radius:9px;background:var(--panel);border:1px solid var(--line)}
+  .btn:hover{border-color:#44445a}.btn.pri{background:#2a1d15;border-color:#6a4528;color:var(--acc2)}
+  .btn[disabled]{opacity:.4;pointer-events:none}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .np{display:flex;flex-direction:column;gap:2px}.np b{font-size:14px}.np span{color:var(--dim)}
+  .chip{display:inline-block;margin:6px 6px 0 0;padding:3px 9px;border-radius:20px;background:#2a211c;color:var(--acc2);font-size:11.5px}
+  .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .note{color:var(--dim);font-size:12px;margin-top:10px}
+  section{display:none}section.on{display:block}
+</style>
+</head>
+<body>
+<nav>
+  <h1><i></i>Lyrik</h1>
+  <button data-tab="look" class="on">✦ Look</button>
+  <button data-tab="glow">✺ Glow &amp; Motion</button>
+  <button data-tab="text">Aa Text &amp; Colour</button>
+  <button data-tab="lang">文 Language</button>
+  <button data-tab="songs">♪ Songs</button>
+  <button data-tab="lights">◌ Edge Lights</button>
+  <div class="sp"></div>
+  <small>Changes apply instantly.</small>
+</nav>
+
+<main>
+<div class="col">
+  <section id="t-look" class="on">
+    <h2>Look</h2><p class="sub">Pick a text style and a background. “Auto” chooses the background that suits the style.</p>
+    <div class="row"><div class="t">Show lyrics<small>Turn off for just the background and effects, no text. Shortcut: <b>L</b> or <b>⌘⇧L</b>.</small></div><div class="sw2" id="k-showLyrics"></div></div>
+    <h3>Text style</h3><div class="grid" id="g-style"></div>
+    <h3>Background</h3><div class="grid" id="g-bg"></div>
+  </section>
+
+  <section id="t-glow">
+    <h2>Glow &amp; Motion</h2><p class="sub">How much the lyrics shine, and how alive everything feels.</p>
+    <h3>Glow intensity</h3><div class="seg" id="s-glow"></div>
+    <h3>Glow colour</h3><div class="swatches" id="s-glowc"></div>
+    <h3>Motion</h3><div class="seg" id="s-motion"></div>
+    <div style="height:8px"></div>
+    <div class="row"><div class="t">Spotlight halo<small>A soft light glides to the word being sung.</small></div><div class="sw2" id="k-halo"></div></div>
+    <div class="row"><div class="t">Music-reactive visuals<small>Backgrounds, stars and glow pulse with the beat. Listens to your computer’s audio, the same way Beat Sync does.</small></div><div class="sw2" id="k-reactive"></div></div>
+  </section>
+
+  <section id="t-text">
+    <h2>Text &amp; Colour</h2><p class="sub">Font, size and colours.</p>
+    <div class="row"><div class="t">Font</div><select id="i-font"></select></div>
+    <div class="row"><div class="t">Text size<small id="v-size"></small></div><input type="range" id="i-size" min="0.6" max="1.6" step="0.05"></div>
+    <div class="row"><div class="t">Colours follow the album art<small>Lyric colours are picked from each song’s cover.</small></div><div class="sw2" id="k-autoSync"></div></div>
+    <div class="row"><div class="t">Lyric text</div><input type="color" id="c-lyric"></div>
+    <div class="row"><div class="t">Highlight</div><input type="color" id="c-highlight"></div>
+    <div class="row"><div class="t">Secondary</div><input type="color" id="c-secondary"></div>
+    <h3>Screen</h3>
+    <div class="row"><div class="t">Dim background</div><div class="sw2" id="k-dim"></div></div>
+    <div class="row"><div class="t">Show album art</div><div class="sw2" id="k-showArt"></div></div>
+    <div class="row"><div class="t">Word icons<small>Little pictures next to some words in the Visual styles.</small></div><div class="sw2" id="k-icons"></div></div>
+  </section>
+
+  <section id="t-lang">
+    <h2>Language</h2><p class="sub">Read songs in the script you like, and see what they mean.</p>
+    <h3>Lyric script</h3><div class="seg" id="s-script"></div>
+    <p class="note" id="n-script"></p>
+    <div class="row"><div class="t">Language for native script<small>Used when “Native script” is on (e.g. Hindi → हिन्दी).</small></div><select id="i-scriptLang"></select></div>
+    <h3>Translation</h3>
+    <div class="row"><div class="t">Show a translated line<small>A small line under the lyrics. Needs internet; saved offline after first use.</small></div><select id="i-translate"></select></div>
+  </section>
+
+  <section id="t-songs">
+    <h2>Songs</h2><p class="sub">Make Lyrik remember how each song should look and sound-sync.</p>
+    <div class="card np" id="np"><b>Nothing playing</b><span>Play a song to remember a look for it.</span></div>
+    <h3>Auto-sync</h3>
+    <div class="row"><div class="t">Sync lyrics to the audio (beta)<small>Works with any player: Lyrik listens for when the voice is singing and lines the lyrics up with it — only when it is clearly sure. Needs the same “System Audio Recording” permission as the music-reactive visuals.</small></div><div class="sw2" id="k-autoSyncAudio"></div></div>
+    <h3>Lyrics for this song</h3>
+    <div class="card np" id="lyr"><b>—</b><span>Play a song first.</span></div>
+    <div class="row"><div class="t">Auto-align to the lyric version<small>If the lyrics were made for a longer/shorter cut of the song (the usual reason a song is late), shift them by the difference.</small></div><div class="sw2" id="k-autoAlign"></div></div>
+    <h3>Remember this look</h3>
+    <div id="chips"></div>
+    <div class="btns">
+      <button class="btn pri" id="b-rs">Remember for this song</button>
+      <button class="btn pri" id="b-ra">Remember for this artist</button>
+      <button class="btn" id="b-fs">Forget song</button>
+      <button class="btn" id="b-fa">Forget artist</button>
+    </div>
+    <p class="note">The style, background, glow and motion you see now are saved. While a remembered look is active, changing them updates it.</p>
+    <h3>Auto-rotate looks</h3>
+    <div class="row"><div class="t">Change the look automatically<small>Cycles through hand-picked style + background pairs. Songs with a remembered look are left alone.</small></div><select id="i-rotate"></select></div>
+    <h3>Lyric timing for this song</h3>
+    <div class="row"><div class="t">Offset<small id="v-off">0.00 s</small></div><div class="btns" style="margin:0"><button class="btn" id="o-m">−0.25</button><button class="btn" id="o-p">+0.25</button><button class="btn" id="o-r">Reset</button></div></div>
+    <h3>Timing for every song in this player</h3>
+    <div class="row"><div class="t">All songs from <span id="v-pl">the player</span><small id="v-plo">0.00 s</small></div><div class="btns" style="margin:0"><button class="btn" id="p-m4">−1</button><button class="btn" id="p-m">−0.25</button><button class="btn" id="p-p">+0.25</button><button class="btn" id="p-p4">+1</button><button class="btn" id="p-r">Reset</button></div></div>
+    <div class="row"><div class="t">Spotify position source<small>“Events” follows Spotify’s own play/seek notifications (more accurate, no per-song nudging). If it ever feels worse, switch to AppleScript.</small></div><div class="seg" id="s-spos"><button data-v="events">Events</button><button data-v="applescript">AppleScript</button></div></div>
+    <p class="note">Lyrics late on Spotify? Just tap <b>]</b> (or the sync button) while a song plays — you can also set a fixed correction for the whole player here. Positive = lyrics appear sooner.</p>
+    <p class="note">Tip: while lyrics are showing, press <b>[</b> or <b>]</b> to nudge ±0.1 s. It’s remembered for that song.</p>
+  </section>
+
+  <section id="t-lights">
+    <h2>Edge Lights</h2><p class="sub">The glowing strip around your screen.</p>
+    <div class="row"><div class="t">Edge lights</div><div class="sw2" id="k-lon"></div></div>
+    <div class="row"><div class="t">Motion</div><div class="seg" id="s-lre"></div></div>
+    <div class="btns"><button class="btn pri" id="b-lights">All light settings…</button></div>
+  </section>
+</div>
+
+<div class="side">
+  <div class="pv"><iframe id="pv" src="index.html?preview=1"></iframe></div>
+  <div class="card np" id="np2"><b>Live preview</b><span>Shows your look with demo lyrics. The real screen updates too.</span></div>
+  <div class="note">Shortcuts: <b>Space</b> play/pause · <b>← →</b> tracks · <b>[ ]</b> nudge timing · <b>Esc</b> hide lyrics · <b>⌘/Ctrl ⌥ L</b> show/hide.</div>
+</div>
+</main>
+
+<script>
+(() => {
+'use strict';
+const $ = (s) => document.querySelector(s);
+const api = window.api || { onSettings(){}, set(){}, pickColor(){}, lights(){}, openLights(){}, profile(){}, ready(){} };
+let S = {};
+
+const STYLES = [
+  ['Ship', 'Words sail across'], ['Fisheye', 'Word by word, lens curve'], ['Visual', 'Lines with picture icons'], ['Fisheye Visual', 'Words + icons'],
+  ['Codestyle', 'Lyrics as code'], ['Codestyle Visual', 'Code + icons'], ['Branches', 'Branching lines'], ['Web', 'Linked word web'],
+  ['Constellation', 'Words joined by stars'], ['Constellation 2', 'Growing star map'],
+];
+const BGS = [
+  ['auto', 'Auto', 'Matches the style', 'linear-gradient(135deg,#2b2b3a,#6b5b4a)'],
+  ['art', 'Song Art', 'Blurred cover', 'conic-gradient(from 30deg,#d4604a,#e8b04a,#4a7ad4,#9a4ad4,#d4604a)'],
+  ['black', 'Plain Black', 'Pure black, nothing else', '#000'],
+  ['stars', 'Black + Stars', 'Pure black, twinkling', 'radial-gradient(circle at 20% 30%,#fff 0 1px,transparent 2px),radial-gradient(circle at 70% 60%,#fff 0 1.3px,transparent 2.5px),radial-gradient(circle at 45% 80%,#fff 0 1px,transparent 2px),#000'],
+  ['space', 'Deep Space', 'Milky way + stars', 'radial-gradient(ellipse at 60% 40%,#2c3f9a66,transparent 60%),radial-gradient(circle at 25% 25%,#fff 0 1px,transparent 2px),linear-gradient(#01020a,#0c0722)'],
+  ['nebula', 'Nebula', 'Vivid colour clouds', 'radial-gradient(circle at 30% 60%,#e0702a,transparent 55%),radial-gradient(circle at 75% 35%,#2a6ee0,transparent 55%),#05030c'],
+  ['aurora', 'Aurora', 'Northern lights', 'linear-gradient(#010610,#04122a),radial-gradient(ellipse at 50% 55%,#3dffa0aa,transparent 60%)'],
+  ['sunset', 'Sunset', 'Sun over the sea', 'linear-gradient(#0d0828,#c42f6a 55%,#ffc46b 70%,#2b1040 70%,#07040f)'],
+  ['bokeh', 'Bokeh Night', 'Soft glowing lights', 'radial-gradient(circle at 30% 40%,#ff7a4a88,transparent 30%),radial-gradient(circle at 70% 60%,#4aa8ff77,transparent 30%),#12091c'],
+  ['grid', 'Synthwave', 'Neon sun + grid', 'linear-gradient(#1a0030,#6b1460 55%,#12002a 55%),repeating-linear-gradient(90deg,transparent 0 9px,#ff6ad466 9px 10px)'],
+  ['rain', 'Rainy Window', 'City lights in rain', 'radial-gradient(circle at 25% 60%,#4ad8ff55,transparent 28%),radial-gradient(circle at 70% 45%,#ff9a4a55,transparent 28%),linear-gradient(#060912,#101a2c)'],
+  ['snow', 'Snowfall', 'Moonlit snow', 'radial-gradient(circle at 80% 18%,#fff 0 4px,#9fb4ff55 5px,transparent 30%),linear-gradient(#070d20,#2d3b66)'],
+  ['fireflies', 'Fireflies', 'Night meadow', 'radial-gradient(circle at 30% 55%,#e8ff6a 0 2px,#c8ff4a44 3px,transparent 14px),radial-gradient(circle at 70% 40%,#e8ff6a 0 2px,#c8ff4a44 3px,transparent 14px),linear-gradient(#020a10,#05160f)'],
+];
+const GLOWS = [['off', 'Off'], ['soft', 'Soft'], ['medium', 'Medium'], ['strong', 'Strong'], ['neon', 'Neon']];
+const GLOWC = [['accent', 'Accent (song)', 'linear-gradient(135deg,#ff944d,#ffd2a6)'], ['lyric', 'Lyric colour', '#ffd2a6'], ['white', 'White', '#fff'], ['red', 'Red', '#ff2a2a'], ['cyan', 'Cyan', '#4de1ff'], ['violet', 'Violet', '#a16bff'], ['rainbow', 'Rainbow', 'conic-gradient(#ff4d6d,#ffb347,#f2ff6a,#4dffb0,#4dc3ff,#b36bff,#ff4d6d)']];
+const MOTIONS = [['full', 'Full'], ['gentle', 'Gentle'], ['off', 'Off']];
+const SCRIPTS = [['original', 'Original'], ['native', 'Native script'], ['roman', 'Roman letters']];
+const FONTS = ['SF Pro', 'SF Rounded', 'New York', 'Helvetica Neue', 'Avenir Next', 'Futura', 'Didot'];
+const NATIVE = [['hi', 'Hindi (हिन्दी)'], ['mr', 'Marathi (मराठी)'], ['ne', 'Nepali (नेपाली)'], ['bn', 'Bengali (বাংলা)'], ['pa', 'Punjabi (ਪੰਜਾਬੀ)'], ['gu', 'Gujarati (ગુજરાતી)'], ['ta', 'Tamil (தமிழ்)'], ['te', 'Telugu (తెలుగు)'], ['kn', 'Kannada (ಕನ್ನಡ)'], ['ml', 'Malayalam (മലയാളം)'], ['ur', 'Urdu (اردو)'], ['ar', 'Arabic (العربية)'], ['fa', 'Persian (فارسی)'], ['ru', 'Russian (Русский)'], ['el', 'Greek (Ελληνικά)'], ['ja', 'Japanese (日本語)'], ['ko', 'Korean (한국어)']];
+const TR = [['off', 'Off'], ['en', 'English'], ['hi', 'Hindi'], ['es', 'Spanish'], ['fr', 'French'], ['de', 'German'], ['pt', 'Portuguese'], ['ja', 'Japanese'], ['ko', 'Korean'], ['zh-CN', 'Chinese'], ['ar', 'Arabic'], ['ru', 'Russian'], ['bn', 'Bengali'], ['ta', 'Tamil'], ['te', 'Telugu'], ['mr', 'Marathi'], ['pa', 'Punjabi'], ['ur', 'Urdu']];
+const ROT = [[0, 'Off'], [1, 'Every song'], [3, 'Every 3 songs'], [5, 'Every 5 songs']];
+
+// ───────── build static UI ─────────
+const set = (k, v) => { S[k] = v; render(); previewSend(); api.set(k, v); };
+$('#g-style').innerHTML = STYLES.map(([n, d]) => `<button class="tile" data-k="style" data-v="${n}"><div class="sw" style="background:linear-gradient(135deg,#1c1c26,#2d2438);display:grid;place-items:center;font:600 15px/1 ui-serif,Georgia;color:#ffd2a6">${n.replace(/ /g, '<br>').length > 12 ? 'Aa' : 'Aa'}</div><b>${n}</b><span>${d}</span></button>`).join('');
+$('#g-bg').innerHTML = BGS.map(([id, n, d, css]) => `<button class="tile" data-k="background" data-v="${id}"><div class="sw" style="background:${css}"></div><b>${n}</b><span>${d}</span></button>`).join('');
+document.querySelectorAll('.tile').forEach((el) => el.onclick = () => set(el.dataset.k, el.dataset.v));
+const seg = (id, items, key) => { $(id).innerHTML = items.map(([v, n]) => `<button data-v="${v}">${n}</button>`).join(''); $(id).querySelectorAll('button').forEach((b) => b.onclick = () => set(key, isNaN(+b.dataset.v) || b.dataset.v === '' ? b.dataset.v : (key === 'rotate' ? +b.dataset.v : b.dataset.v))); };
+seg('#s-glow', GLOWS, 'glow'); $('#s-spos').querySelectorAll('button').forEach((b) => b.onclick = () => set('spotifyPos', b.dataset.v)); seg('#s-motion', MOTIONS, 'motion'); seg('#s-script', SCRIPTS, 'script');
+$('#s-glowc').innerHTML = GLOWC.map(([v, n, css]) => `<div class="sg" title="${n}" data-v="${v}" style="background:${css}"></div>`).join('');
+$('#s-glowc').querySelectorAll('.sg').forEach((b) => b.onclick = () => set('glowColor', b.dataset.v));
+const fill = (id, items, key, num) => { const el = $(id); el.innerHTML = items.map((x) => { const [v, n] = Array.isArray(x) ? x : [x, x]; return `<option value="${v}">${n}</option>`; }).join(''); el.onchange = () => set(key, num ? +el.value : el.value); };
+fill('#i-font', FONTS, 'font'); fill('#i-scriptLang', NATIVE, 'scriptLang'); fill('#i-translate', TR, 'translate'); fill('#i-rotate', ROT, 'rotate', true);
+const sw = (id, key, inv) => { $(id).onclick = () => set(key, inv ? !(S[key] === true) : !(S[key] !== false && S[key] !== undefined ? S[key] : key === 'halo' || key === 'reactive')); };
+$('#k-halo').onclick = () => set('halo', S.halo === false);
+$('#k-reactive').onclick = () => set('reactive', S.reactive === false);
+$('#k-autoSync').onclick = () => set('autoSync', !S.autoSync);
+$('#k-autoAlign').onclick = () => set('autoAlign', S.autoAlign === false);
+$('#k-autoSyncAudio').onclick = () => set('autoSyncAudio', S.autoSyncAudio === false);
+$('#k-showLyrics').onclick = () => set('showLyrics', S.showLyrics === false);
+$('#k-dim').onclick = () => set('dim', !S.dim);
+$('#k-showArt').onclick = () => set('showArt', !S.showArt);
+$('#k-icons').onclick = () => set('hideIcons', !(S.hideIcons === true));
+$('#i-size').oninput = (e) => { S.size = +e.target.value; $('#v-size').textContent = Math.round(S.size * 100) + '%'; previewSend(); api.pickColor('size', S.size); };
+for (const k of ['lyric', 'highlight', 'secondary']) $('#c-' + k).oninput = (e) => { S.colors = { ...S.colors, [k]: e.target.value }; S.autoSync = false; render(); previewSend(); api.pickColor(k, e.target.value); };
+$('#k-lon').onclick = () => api.lights({ on: !(S.lights && S.lights.on) });
+$('#s-lre').innerHTML = '<button data-v="moving">Steady</button><button data-v="beat">Beat sync</button>';
+$('#s-lre').querySelectorAll('button').forEach((b) => b.onclick = () => api.lights({ reaction: b.dataset.v }));
+$('#b-lights').onclick = () => api.openLights();
+for (const [id, a, sc] of [['b-rs', 'remember', 'song'], ['b-ra', 'remember', 'artist'], ['b-fs', 'forget', 'song'], ['b-fa', 'forget', 'artist']]) $('#' + id).onclick = () => api.profile(a, sc);
+const sid = () => S._track ? `${S._track.title}|${S._track.artist}`.toLowerCase() : null;
+const nudge = (d, reset) => { const id = sid(); if (!id) return; const m = { ...(S.songOffsets || {}) }; const o = reset ? 0 : +(((m[id]) || 0) + d).toFixed(2); if (o) m[id] = o; else delete m[id]; S.songOffsets = m; render(); api.set('songOffsets', m); };
+const plKey = () => (S._track && S._track.player) || 'spotify';
+const plNudge = (d, reset) => { const m = { ...(S.playerOffsets || {}) }, k = plKey(), o = reset ? 0 : +(((m[k]) || 0) + d).toFixed(2); if (o) m[k] = o; else delete m[k]; S.playerOffsets = m; render(); api.set('playerOffsets', m); };
+$('#p-m4').onclick = () => plNudge(-1); $('#p-m').onclick = () => plNudge(-.25); $('#p-p').onclick = () => plNudge(.25); $('#p-p4').onclick = () => plNudge(1); $('#p-r').onclick = () => plNudge(0, true);
+$('#o-m').onclick = () => nudge(-.25); $('#o-p').onclick = () => nudge(.25); $('#o-r').onclick = () => nudge(0, true);
+document.querySelectorAll('nav button').forEach((b) => b.onclick = () => {
+  document.querySelectorAll('nav button').forEach((x) => x.classList.toggle('on', x === b));
+  document.querySelectorAll('section').forEach((x) => x.classList.toggle('on', x.id === 't-' + b.dataset.tab));
+});
+
+// ───────── preview ─────────
+const pv = $('#pv');
+function previewSend() {
+  const keys = ['style', 'font', 'size', 'autoSync', 'colors', 'dim', 'showArt', 'background', 'glow', 'glowColor', 'halo', 'motion', 'hideIcons', 'showLyrics'];
+  const o = {}; for (const k of keys) if (S[k] !== undefined) o[k] = S[k];
+  try { pv.contentWindow.postMessage({ lyrikPreview: o }, '*'); } catch (_) {}
+}
+pv.addEventListener('load', () => { previewSend(); setTimeout(previewSend, 600); });
+
+// ───────── render state → UI ─────────
+function render() {
+  document.querySelectorAll('.tile').forEach((el) => el.classList.toggle('on', S[el.dataset.k] === el.dataset.v));
+  const on = (id, v) => document.querySelectorAll(id + ' button, ' + id + ' .sg').forEach((b) => b.classList.toggle('on', String(b.dataset.v) === String(v)));
+  on('#s-glow', S.glow); on('#s-spos', S.spotifyPos || 'events'); on('#s-motion', S.motion); on('#s-script', S.script); on('#s-glowc', S.glowColor);
+  const tg = (id, v) => $(id).classList.toggle('on', !!v);
+  tg('#k-halo', S.halo !== false); tg('#k-showLyrics', S.showLyrics !== false); tg('#k-autoSyncAudio', S.autoSyncAudio !== false); tg('#k-autoAlign', S.autoAlign !== false); tg('#k-reactive', S.reactive !== false); tg('#k-autoSync', S.autoSync); tg('#k-dim', S.dim); tg('#k-showArt', S.showArt); tg('#k-icons', S.hideIcons !== true);
+  if (S.font) $('#i-font').value = S.font; if (S.scriptLang) $('#i-scriptLang').value = S.scriptLang; $('#i-translate').value = S.translate || 'off'; $('#i-rotate').value = String(S.rotate || 0);
+  if (S.size) { $('#i-size').value = S.size; $('#v-size').textContent = Math.round(S.size * 100) + '%'; }
+  const c = S.colors || {};
+  for (const k of ['lyric', 'highlight', 'secondary']) if (c[k] && /^#[0-9a-f]{6}$/i.test(c[k])) $('#c-' + k).value = c[k];
+  $('#n-script').textContent = S.script === 'roman' ? 'Native-script lyrics (Hindi, Korean, Russian…) are shown in English letters.'
+    : S.script === 'native' ? 'English-letter lyrics (like “hum tum”) are converted to the native script (like हम तुम). Needs internet.' : 'Lyrics are shown exactly as the song provides them.';
+  const t = S._track;
+  $('#np').innerHTML = t ? `<b>${esc(t.title)}</b><span>${esc(t.artist)}</span>` : '<b>Nothing playing</b><span>Play a song to remember a look for it.</span>';
+  $('#chips').innerHTML = t ? (t.hasSong ? '<span class="chip">Remembered for this song</span>' : '') + (t.hasArtist ? '<span class="chip">Remembered for this artist</span>' : '') + (t.rotating && !t.hasSong && !t.hasArtist ? '<span class="chip">Auto-rotating</span>' : '') : '';
+  { const y = t && t.lyr, f = (v) => `${Math.floor(v / 60)}:${String(Math.round(v % 60)).padStart(2, '0')}`;
+    $('#lyr').innerHTML = !t ? '<b>—</b><span>Play a song first.</span>' : !y || !y.source ? '<b>Looking for lyrics…</b><span>or none found for this song</span>'
+      : `<b>${y.source === 'netease' ? 'Second source (word timing)' : 'LRCLIB'}</b><span>${y.srcDur ? `Lyric version ${f(y.srcDur)} · your song ${f(y.dur)}` + (y.srcDur - y.dur ? ` (${y.srcDur - y.dur > 0 ? '+' : ''}${(y.srcDur - y.dur).toFixed(1)} s)` : '') : 'version length unknown'}${y.auto ? ` — auto-shifted ${y.auto > 0 ? '+' : ''}${y.auto} s` : ''}</span>`; }
+  $('#b-rs').disabled = $('#b-ra').disabled = !t; $('#b-fs').disabled = !(t && t.hasSong); $('#b-fa').disabled = !(t && t.hasArtist);
+  const id = sid(), off = id ? ((S.songOffsets || {})[id] || 0) : 0;
+  $('#v-off').textContent = id ? `${off > 0 ? '+' : ''}${off.toFixed(2)} s` : 'Play a song first';
+  { const k = plKey(), po = (S.playerOffsets || {})[k] || 0; $('#v-pl').textContent = k === 'music' ? 'Apple Music' : 'Spotify'; $('#v-plo').textContent = `${po > 0 ? '+' : ''}${po.toFixed(2)} s`; }
+  ['#o-m', '#o-p', '#o-r'].forEach((x) => { $(x).disabled = !id; });
+  const L = S.lights || {}; tg('#k-lon', L.on); on('#s-lre', L.reaction);
+}
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+api.onSettings((s) => { S = { ...S, ...s, colors: { ...(S.colors || {}), ...(s.colors || {}) } }; render(); previewSend(); });
+api.ready();
+render();
+})();
+</script>
+</body>
+</html>

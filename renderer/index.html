@@ -3,14 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lyrikx</title>
+<title>Lyrik</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div id="bg"><img id="art" alt=""></div>
   <div id="shade"></div>
+  <canvas id="atmo"></canvas>
+  <div id="halo"></div>
+  <canvas id="fx"></canvas>
   <div id="stage"></div>
   <canvas id="lights"></canvas>
+  <div id="asline"></div>
+  <div id="gap"><svg viewBox="0 0 100 100"><circle class="trk" cx="50" cy="50" r="46"/><circle class="prg" cx="50" cy="50" r="46" pathLength="100"/><g class="note"><path d="M42 66V36l22-5v28"/><circle cx="35" cy="66" r="7"/><circle cx="57" cy="59" r="7"/></g></svg></div>
+  <div id="caption"></div>
   <div id="toast"></div>
   <div id="demo-tag">Demo — play a song in your music app</div>
 
@@ -30,6 +36,7 @@
       <button class="b sm" id="b-dim" title="Dim background"><svg viewBox="0 0 24 24"><path d="M9 21h6v-1H9zm3-19a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg></button>
       <button class="b pill" id="b-settings">Settings</button>
       <button class="b sm" id="b-lights" title="Edge lights (right-click for light settings)"><svg viewBox="0 0 24 24"><path d="M12 2l2.2 6.3L21 9l-5 4.2L17.5 20 12 16.4 6.5 20 8 13.2 3 9l6.8-.7z"/></svg></button>
+      <button class="b sm" id="b-card" title="Save this lyric as an image (also copies it)"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zm2 2v10h12V7zm2 7l2.5-3 2 2.4 1.5-1.8L17 14z"/></svg></button>
       <button class="b sm" id="b-art" title="Album art background"><svg viewBox="0 0 24 24"><path d="M3 4h18v13H3zm2 2v9h14V6zm4 13h6v2H9z"/></svg></button>
       <button class="b sm" id="b-icons" title="Word icons"><svg viewBox="0 0 24 24"><path d="M3 4h18v13H3zm2 2v9h14V6zm6 1l1.2 2.6 2.8.3-2.1 1.9.6 2.8L11 13l-2.5 1.6.6-2.8L7 9.9l2.8-.3z"/></svg></button>
       <button class="b sm" id="b-full" title="Fullscreen / windowed"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zm2 3v9h14V8z"/></svg></button>
@@ -38,7 +45,10 @@
 
 <script src="icons.js"></script>
 <script src="analyzer.js"></script>
+<script src="autosync.js"></script>
 <script src="lights.js"></script>
+<script src="atmo.js"></script>
+  <script src="fx.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

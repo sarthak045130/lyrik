@@ -1,9 +1,13 @@
 :root{
+  --g:1; --glowc:#ff944d;
   --lyric:#ffd2a6; --hi:#fff; --sec:#ff944d;
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI Variable Display","Segoe UI","Helvetica Neue",sans-serif;
   --size:1;
   --u:calc(1vh * var(--size));
 }
+@property --glowc{syntax:'<color>';inherits:true;initial-value:#ff944d}
+:root.glow-rainbow{animation:gcol 9s linear infinite}
+@keyframes gcol{0%,100%{--glowc:#ff4d6d}17%{--glowc:#ffb347}34%{--glowc:#f2ff6a}50%{--glowc:#4dffb0}67%{--glowc:#4dc3ff}84%{--glowc:#b36bff}}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:100%;height:100%;overflow:hidden;background:#000;color:var(--lyric);
   font-family:var(--font);-webkit-font-smoothing:antialiased;user-select:none;cursor:default}
@@ -13,6 +17,20 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;color:var(--lyr
   transform:translate(-50%,-50%) scale(1.04);width:100%;height:100%;
   filter:saturate(1.15) brightness(.95);transition:opacity .8s}
 body.noart #bg img{opacity:0}
+#bg img{animation:kb 60s ease-in-out infinite alternate}
+@keyframes kb{from{transform:translate(-50%,-50%) scale(1.04)}to{transform:translate(-49%,-51%) scale(1.14)}}
+#atmo{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#halo{position:fixed;left:0;top:0;width:70vh;height:70vh;margin:-35vh 0 0 -35vh;border-radius:50%;pointer-events:none;opacity:0;mix-blend-mode:screen;
+  background:radial-gradient(circle,color-mix(in srgb,var(--glowc) calc(var(--g) * 17%),transparent) 0%,color-mix(in srgb,var(--glowc) calc(var(--g) * 5%),transparent) 38%,transparent 68%)}
+body.nohalo #halo{display:none}
+body.bgcustom #bg img{opacity:0}
+body.bgcustom #shade{background:radial-gradient(ellipse at center,rgba(0,0,0,0),rgba(0,0,0,.42))}
+body.bgcustom.dim #shade{background:radial-gradient(ellipse at center,rgba(0,0,0,.16),rgba(0,0,0,.55))}
+#caption{position:fixed;left:50%;bottom:17vh;transform:translateX(-50%);max-width:70vw;text-align:center;font-size:2.5vh;font-style:italic;
+  color:var(--lyric);opacity:0;transition:opacity .35s;text-shadow:0 0 .7em rgba(0,0,0,.8);pointer-events:none;z-index:4}
+body.preview #controls,body.preview #demo-tag,body.preview #toast,body.preview #caption{display:none!important}
+body.preview{cursor:default}
+body.motion-off *{animation:none!important}
 #shade{position:fixed;inset:0;pointer-events:none;transition:background .5s;
   background:radial-gradient(ellipse at center,rgba(0,0,0,.05),rgba(0,0,0,.55))}
 body.dim #shade{background:radial-gradient(ellipse at center,rgba(0,0,0,.28),rgba(0,0,0,.72))}
@@ -23,6 +41,9 @@ body.dim #shade{background:radial-gradient(ellipse at center,rgba(0,0,0,.28),rgb
   transition:transform .55s cubic-bezier(.2,.85,.25,1),opacity .45s,filter .45s,color .3s;
   text-shadow:0 .02em .35em rgba(0,0,0,.35)}
 .w .t{display:inline-block}
+.w.cur{text-shadow:0 .02em .35em rgba(0,0,0,.35),0 0 calc(.5em * var(--g) * (1 + var(--beat,0) * .9)) var(--glowc)}
+.w.cur .t{animation:gpulse 2.6s ease-in-out infinite alternate}
+@keyframes gpulse{from{filter:drop-shadow(0 0 calc(.04em * var(--g)) var(--glowc))}to{filter:drop-shadow(0 0 calc(.3em * var(--g)) var(--glowc))}}
 .ic{display:inline-block;font-size:.5em;vertical-align:middle;margin:0 .35em;
   color:transparent;text-shadow:0 0 0 var(--sec);filter:saturate(0) brightness(1.3) sepia(1) hue-rotate(-15deg) saturate(3);
   opacity:.85}
@@ -32,7 +53,7 @@ body.noicons .ic{display:none}
 .l{position:absolute;left:0;right:0;top:46%;transform-origin:50% 50%;
   transition:transform .6s cubic-bezier(.2,.85,.25,1),opacity .5s,filter .5s;will-change:transform,opacity}
 .l span.k{transition:color .2s,opacity .2s}
-.l .k.past{color:var(--hi)} .l .k.now{color:var(--hi);text-shadow:0 0 .6em var(--sec)} .l .k.next{color:var(--lyric);opacity:.55}
+.l .k.past{color:var(--hi)} .l .k.now{color:var(--hi);text-shadow:0 0 calc(.6em * var(--g) * (1 + var(--beat,0) * .9)) var(--glowc),0 0 calc(.15em * var(--g)) var(--glowc)} .l .k.next{color:var(--lyric);opacity:.55}
 
 .s-visual .l{text-align:center;padding:0 8vw;font-weight:800;font-size:calc(var(--u) * 7.2);line-height:1.12;letter-spacing:-.02em}
 .s-code .l{padding:0 10vw 0 14vw;font-family:"SF Mono",Menlo,monospace;font-weight:500;font-size:calc(var(--u) * 3.4);
@@ -51,12 +72,25 @@ body.noicons .ic{display:none}
 #rail{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 
 svg.web{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-svg.web line{stroke:var(--sec);stroke-width:1.5;opacity:.5}
+svg.web line{stroke:var(--lyric);stroke-width:1;opacity:.5}
 svg.web circle.ring{fill:none;stroke:var(--lyric);opacity:.18}
 .s-const .w{font-weight:600}
 .s-const .star{position:absolute;width:.9vh;height:.9vh;border-radius:50%;background:var(--hi);
   box-shadow:0 0 2vh .5vh var(--sec);animation:tw 3s infinite alternate}
 @keyframes tw{from{opacity:.5}to{opacity:1}}
+.s-const2 .w{letter-spacing:-.01em;
+  transition:transform .7s cubic-bezier(.2,.9,.25,1),opacity .55s,filter .6s}
+svg.web circle.ring{fill:none}
+.c2sky{position:absolute;inset:-5%;pointer-events:none;animation:c2drift 120s ease-in-out infinite alternate}
+.c2sky i{position:absolute;border-radius:50%;background:var(--lyric);opacity:0;animation:c2tw var(--d) ease-in-out var(--dl) infinite}
+.c2sky i.b{box-shadow:0 0 6px 1px var(--sec)}
+@keyframes c2tw{0%,100%{opacity:.04;transform:scale(.6)}50%{opacity:var(--o);transform:scale(1.25)}}
+@keyframes c2drift{from{transform:translate(-1.6%,-1%) scale(1)}to{transform:translate(1.6%,1%) scale(1.04)}}
+.c2world{position:absolute;inset:0;pointer-events:none;will-change:transform}
+.c2shoot{position:absolute;width:140px;height:1.6px;pointer-events:none;border-radius:2px;transform-origin:left center;
+  background:linear-gradient(90deg,transparent,var(--lyric));animation:c2shoot 1.2s ease-out forwards}
+@keyframes c2shoot{0%{opacity:0;transform:translate(0,0) rotate(var(--r)) scaleX(.2)}20%{opacity:.9}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scaleX(1)}}
+
 .s-ship .w .t{animation:bob 3.2s ease-in-out infinite alternate}
 @keyframes bob{from{transform:translateY(-1.2vh) rotate(-1.2deg)}to{transform:translateY(1.2vh) rotate(1.2deg)}}
 
@@ -85,3 +119,59 @@ body.demo #demo-tag{display:block}
 
 /* edge lights sit above the lyrics but below the controls */
 #lights{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;mix-blend-mode:screen;image-rendering:auto}
+
+/* ── immersion pass: letters, word pops, per-style detail ── */
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.ch{display:inline-block;font-style:inherit;transition:transform .5s cubic-bezier(.2,1.4,.4,1)}
+.w.cur .ch{animation:chin .75s cubic-bezier(.2,1.3,.35,1) both;animation-delay:calc(var(--i) * 38ms)}
+@keyframes chin{0%{opacity:0;transform:translateY(.45em) scale(.6) rotate(6deg);filter:blur(.15em)}60%{opacity:1;transform:translateY(-.08em) scale(1.12) rotate(-1deg);filter:blur(0)}100%{opacity:1;transform:none}}
+.l .k{display:inline-block;transition:transform .4s cubic-bezier(.25,1.7,.4,1),color .2s,opacity .2s}
+.l .k.now{transform:translateY(-.07em) scale(1.1)}
+.l .k.past{transform:none}
+.s-code .k.now::after{content:"▍";color:var(--sec);margin-left:.08em;animation:caret .8s steps(1) infinite;text-shadow:0 0 .5em var(--glowc)}
+@keyframes caret{50%{opacity:0}}
+.s-code .l.cur::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,var(--sec),transparent 70%);opacity:.5}
+.s-code #fxscan{display:none}
+.s-branch .l.cur::before{animation:node 1.6s ease-out infinite}
+@keyframes node{0%{box-shadow:0 0 0 .6vh var(--hi),0 0 1vh var(--sec)}70%{box-shadow:0 0 0 .6vh var(--hi),0 0 5vh var(--sec),0 0 0 2.2vh rgba(255,255,255,0)}100%{box-shadow:0 0 0 .6vh var(--hi),0 0 1vh var(--sec)}}
+#rail path:first-child{stroke-dasharray:14 10;animation:flow 2.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-48}}
+svg.web line{stroke-dasharray:6 7;animation:flow 1.8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.s-visual .l.cur .ic,.s-fish .w.cur .ic{animation:icb 2.2s ease-in-out infinite alternate}
+.s-visual .ic,.s-fish .ic{transition:transform .4s}
+@keyframes icb{from{transform:translateY(-.08em) rotate(-6deg) scale(1)}to{transform:translateY(.08em) rotate(6deg) scale(1.18)}}
+.s-fish .w:not(.cur) .t{animation:drift 7s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateY(-.12em)}to{transform:translateY(.12em)}}
+.s-const .w.cur .t{animation:gpulse 2.6s ease-in-out infinite alternate,twinkle 3.2s ease-in-out infinite}
+@keyframes twinkle{50%{transform:scale(1.04)}}
+body.motion-off .ch{opacity:1!important;transform:none!important}
+
+/* chorus, breaks, song change, night dim */
+.w.chorus.cur{text-shadow:0 .02em .35em rgba(0,0,0,.35),0 0 calc(.95em * var(--g) * (1 + var(--beat,0) * 1.2)) var(--glowc),0 0 calc(.25em * var(--g)) var(--glowc)}
+.l.chorus.cur .k.now,.l.chorus.cur .k.past{text-shadow:0 0 calc(1em * var(--g) * (1 + var(--beat,0) * 1.2)) var(--glowc),0 0 calc(.3em * var(--g)) var(--glowc)}
+#gap{position:fixed;left:50%;top:46%;width:15vh;height:15vh;transform:translate(-50%,-50%);opacity:0;transition:opacity .18s ease-out;pointer-events:none;z-index:2}
+#gap.on{opacity:1;transition:opacity .7s ease-in}
+#gap svg{width:100%;height:100%;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#gap .trk{stroke:var(--hi);stroke-opacity:.16;stroke-width:2}
+#gap .prg{stroke:var(--glowc);stroke-width:3;stroke-dasharray:100;stroke-dashoffset:calc(100 - var(--p,0) * 100);transform:rotate(-90deg);transform-origin:50% 50%;filter:drop-shadow(0 0 calc(2.4vh * var(--g)) var(--glowc))}
+#gap .note{stroke:var(--hi);stroke-width:4.5;fill:var(--hi);transform-origin:50% 55%;animation:breathe 2.2s ease-in-out infinite;filter:drop-shadow(0 0 calc(2vh * var(--g)) var(--glowc))}
+#gap .note path{fill:none}
+@keyframes breathe{0%,100%{transform:scale(.9) rotate(-4deg)}50%{transform:scale(1.1) rotate(4deg)}}
+body.songswap #stage{animation:swap 1.7s cubic-bezier(.2,.8,.3,1) both}
+@keyframes swap{0%{opacity:0;filter:blur(16px);transform:scale(1.03)}100%{opacity:1;filter:blur(0);transform:none}}
+body.songswap #shade{background:rgba(0,0,0,.55)}
+#bg,#atmo,#fx,#halo{transition:filter 6s ease}
+#stage{transition:opacity .25s ease}
+body.gapon #stage{opacity:.12;transition:opacity .9s ease}
+body.sleep #bg,body.sleep #atmo,body.sleep #fx,body.sleep #halo{filter:brightness(.45)}
+body.sleep #stage{opacity:.78}
+
+.c2amb{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+
+#asline{position:fixed;left:50%;bottom:11vh;transform:translateX(-50%);font-size:1.5vh;letter-spacing:.03em;color:var(--lyric);opacity:0;transition:opacity .5s;pointer-events:none;z-index:6;text-shadow:0 0 1vh rgba(0,0,0,.8);max-width:80vw;text-align:center}
+#asline.on{opacity:.75}
+body.preview #asline{display:none}
+
+/* lyrics off: background, glow and effects stay */
+body.nolyrics #stage,body.nolyrics #caption,body.nolyrics #gap,body.nolyrics #asline,body.nolyrics #halo{display:none!important}

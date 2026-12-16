@@ -89,10 +89,13 @@ function mac(nativeImage) {
       const order = active === 'music' ? ['music', 'spotify'] : ['spotify', 'music'];
       let paused = null;
       for (const p of order) {
+        const t0 = Date.now();
         const raw = await P[p].status();
+        const lag = (Date.now() - t0) / 1000;                       // osascript start-up + Spotify's slow AppleScript = the position we got is already old by about half of this
         if (!raw) continue;
         const [state, title, artist, album, duration, position, artUrl] = raw.split(SEP);
-        const item = { player: p, playing: state === 'playing', title, artist, album, duration: num(duration), position: num(position), artUrl };
+        const playing = state === 'playing';
+        const item = { player: p, playing, title, artist, album, duration: num(duration), position: num(position) + (playing ? lag * .5 : 0), artUrl };
         if (item.playing) { active = p; return item; }
         if (!paused) paused = item;
       }

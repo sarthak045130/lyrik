@@ -68,19 +68,22 @@ window.Lights = (() => {
     if (capState !== 'idle' || !navigator.mediaDevices) return;
     if (C.audio === 'off') { capState = 'failed'; status('Audio listening is off — the strip moves at a steady pace'); return; }
     capState = 'starting'; status('Starting audio capture…');
-    let stream = null;
+    let stream = null, why = '';
     try {
       if (C.audio === 'mic') {
         stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
       } else {
-        stream = await navigator.mediaDevices.getDisplayMedia({ audio: true, video: true });
-        stream.getVideoTracks().forEach((t) => t.stop());
+        for (const vid of [true, false]) {                         // some builds only accept one of these; the sound is all we want, never the picture
+          try { stream = await navigator.mediaDevices.getDisplayMedia({ audio: true, video: vid }); if (stream) break; }
+          catch (err) { why += (why ? ' / ' : '') + (err && (err.name + (err.message ? ' – ' + err.message : '')) || 'error'); stream = null; }
+        }
+        if (stream) stream.getVideoTracks().forEach((t) => t.stop());
       }
-    } catch (_) { stream = null; }
+    } catch (err) { stream = null; why += (why ? ' / ' : '') + (err && (err.name + (err.message ? ' – ' + err.message : '')) || 'error'); }
     if (!stream || !stream.getAudioTracks().length) {
-      capState = 'failed';
-      status(C.audio === 'mic' ? 'Couldn’t open the microphone — the strip moves at a steady pace'
-        : 'Couldn’t capture system audio (on Mac allow “System Audio Recording”) — the strip moves at a steady pace');
+      capState = 'failed'; E.retryAt = performance.now() / 1000 + 12; E.tries = (E.tries || 0) + 1;
+      if (stream) stream.getTracks().forEach((t) => t.stop());
+      status((C.audio === 'mic' ? 'Couldn’t open the microphone' : 'Couldn’t capture system audio') + (why ? ' [' + why + ']' : ' [no audio track]') + ' — retrying');
       return;
     }
     const ac = new (window.AudioContext || window.webkitAudioContext)();
@@ -89,10 +92,13 @@ window.Lights = (() => {
     mute.gain.value = 0;
     const b = new A.EnvBuilder(ac.sampleRate);
     E.histDt = b.dt;
-    proc.onaudioprocess = (e) => feed(b.push(e.inputBuffer.getChannelData(0)), ac.currentTime, b.dt);
+    proc.onaudioprocess = (e) => { const x = e.inputBuffer.getChannelData(0); if (window.__tap) window.__tap(x, ac.sampleRate); feed(b.push(x), ac.currentTime, b.dt); };
     src.connect(proc); proc.connect(mute); mute.connect(ac.destination);
     cap = { ac, stream, proc, src, mute, t0: ac.currentTime, b };
     capState = 'live'; status('Listening to your music…');
+    const tr = stream.getAudioTracks()[0];                         // macOS: without the System Audio permission the track exists but is already "ended" and never delivers sound
+    if (tr) tr.onended = () => { E.deaf = true; status('macOS is blocking Lyrik’s audio (System Audio Recording permission)'); };
+    setTimeout(() => { if (tr && tr.readyState === 'ended') { E.deaf = true; status('macOS is blocking Lyrik’s audio (System Audio Recording permission)'); } }, 1500);
   }
   function stopCapture() {
     if (!cap) { if (capState !== 'live') capState = 'idle'; return; }
@@ -102,6 +108,7 @@ window.Lights = (() => {
 
   function fire(strength, tf) {                  // a beat: flare + surge the strip forward
     E.pulse = Math.max(E.pulse, strength);
+    E.rp = Math.max(E.rp || 0, strength);                       // beat flash for the music-reactive backgrounds
     E.boost = Math.min(E.boost + 1.5 * strength, 2.6);
     E.lastFire = tf;
   }
@@ -137,16 +144,19 @@ window.Lights = (() => {
     const t = wall - E.t0;
     const on = C.on && !document.hidden;
     if (cv.style.display !== (on ? 'block' : 'none')) cv.style.display = on ? 'block' : 'none';
-    if (!on) { requestAnimationFrame(frame); return; }
+    const reactive = !!window.__musicReactive || !!window.__wantAudio;                    // backgrounds want the audio even if the strip is off / steady
+    if (!on && !reactive) { requestAnimationFrame(frame); return; }
 
     E.lap = 9 * Math.pow(1.4 / 9, C.speed);                      // seconds per lap: 9 s … 1.4 s
-    const wantBeat = C.reaction === 'beat' || C.preview;
+    const lightsBeat = C.reaction === 'beat' || C.preview;
+    const wantBeat = lightsBeat || reactive;
     let live = false;
 
     if (C.preview) {                                              // metronome preview at 120 BPM
       E.previewT += dt; while (E.previewT >= 0.5) { E.previewT -= 0.5; fire(0.95, 0); }
       E.presence = 1; live = true;
     } else if (wantBeat) {
+      if (capState === 'failed' && E.retryAt && wall > E.retryAt && (E.tries || 0) < 8) capState = 'idle';      // permission may have just been granted
       if (capState === 'idle') startCapture();
       if (capState === 'live') {
         updateGrid(cap.ac.currentTime);
@@ -165,14 +175,15 @@ window.Lights = (() => {
     }
 
     E.pulse *= Math.exp(-dt * (13 - C.fade * 10));
+    E.rp = (E.rp || 0) * Math.exp(-dt * 7);
     E.boost *= Math.exp(-dt / 0.28);
     let speedMul = 1;
-    if (live) {
+    if (live && lightsBeat) {
       speedMul = 0.35 + 0.35 * E.presence + E.boost;              // keeps drifting between beats, surges on each one
       E.level = C.intensity * clamp(0.34 + 0.26 * E.presence + 0.4 * E.pulse, 0, 1.1);
     } else { E.pulse = 0; E.boost = 0; E.level = C.intensity; }
     E.head = (E.head + dt * speedMul / E.lap) % 1;
-    draw(t, E.pulse);
+    if (on) draw(t, E.pulse);
     requestAnimationFrame(frame);
   }
 
@@ -287,8 +298,8 @@ window.Lights = (() => {
     C = { ...C, ...cfg, colors: (cfg.colors || C.colors).slice(0, 3), edges: { ...C.edges, ...(cfg.edges || {}) } };
     C.strips = clamp(Math.round(C.strips || 1), 1, 3);
     if (prevAudio !== C.audio) { stopCapture(); capState = 'idle'; }
-    if (!C.on || C.reaction !== 'beat') { if (capState === 'live') stopCapture(); }
-    if (capState === 'failed' && (!C.on || C.reaction !== 'beat')) capState = 'idle';
+    if ((!C.on || C.reaction !== 'beat') && !window.__musicReactive && !window.__wantAudio) { if (capState === 'live') stopCapture(); }
+    if (capState === 'failed' && (!C.on || C.reaction !== 'beat') && !window.__musicReactive && !window.__wantAudio) capState = 'idle';
   }
   function setAuto(h, s) {              // album-art colours (hue 0-360, saturation 0-1): body colour + deeper ends
     const sat = clamp(s, 0.7, 0.97);
@@ -296,5 +307,6 @@ window.Lights = (() => {
   }
   const testAttach = (ac) => { cap = { ac, stream: { getTracks: () => [] }, proc: {}, t0: 0 }; capState = 'live'; E.tEnd = 0; };
   requestAnimationFrame(frame);
-  return { apply, setAuto, feed, testAttach, fire, state: () => ({ ...E, cap: capState, cfg: C }), retry: () => { if (capState === 'failed') capState = 'idle'; } };
+  const energy = () => ({ rp: E.rp || 0, pres: E.presence, bpm: E.bpm || 0, live: capState === 'live' && E.presence > 0.2 });
+  return { apply, setAuto, feed, testAttach, fire, energy, state: () => ({ ...E, cap: capState, cfg: C }), retry: () => { if (capState === 'failed') capState = 'idle'; } };
 })();
