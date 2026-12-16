@@ -1,10 +1,12 @@
-# Builds Lyrik installers for Mac (.dmg) and Windows (.exe) on GitHub's own machines.
-# Push this folder to a GitHub repo → Actions tab → "Build Lyrik" → download the artifacts.
+# Builds Lyrik installers for Mac (.dmg) and Windows (.exe).
+# Manual runs provide temporary Actions artifacts; version tags create a lasting GitHub Release.
 name: Build Lyrik
 on:
   workflow_dispatch:
   push:
     tags: ['v*']
+permissions:
+  contents: read
 jobs:
   build:
     strategy:
@@ -23,3 +25,25 @@ jobs:
           path: |
             dist/*.dmg
             dist/*.exe
+          if-no-files-found: error
+          retention-days: 14
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: lyrik-*
+          path: release-assets
+          merge-multiple: true
+      - name: Publish installers to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          gh release create "$GITHUB_REF_NAME" release-assets/*
+          --repo "$GITHUB_REPOSITORY"
+          --title "Lyrik $GITHUB_REF_NAME"
+          --generate-notes

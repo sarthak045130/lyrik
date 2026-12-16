@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "description": "Full-screen, word-by-word lyrics with beat-synced edge lights — Windows and Mac",
   "main": "main.js",
-  "author": "Lyrik",
+  "author": "Kumar Sarthak",
   "scripts": {
     "start": "electron .",
     "dist": "electron-builder",

@@ -1,5 +1,7 @@
 # Lyrik — full-screen lyrics + beat-synced edge lights (Windows & Mac)
 
+Copyright © 2026 Kumar Sarthak. All rights reserved. See [LICENSE](LICENSE).
+
 Same app as before — word-by-word lyrics over the album art, 9 styles, fonts, text size, colours, multi-display —
 plus **glowing lights around the screen edges that pulse with the beat**, fully customizable.
 
@@ -14,8 +16,8 @@ Show/hide: Ctrl/Cmd+Alt+L or Esc.
 ## Make an installer
 - On a Mac:      npm run dist:mac   → dist/Lyrik-*.dmg
 - On Windows:    npm run dist:win   → dist/Lyrik Setup *.exe  (+ a portable .exe)
-- No second computer? Put this folder on GitHub; the included workflow (.github/workflows/build.yml)
-  builds both installers for you under Actions → Build Lyrik.
+- GitHub Actions builds both installers. Run **Actions → Build Lyrik** for temporary test downloads,
+  or push a version tag such as `v1.0.0` to build and publish installers in **Releases**.
 Mac note: the build isn't code-signed. First launch: right-click the app → Open (or run `xattr -cr /Applications/Lyrik.app`).
 
 ## What plays the music
